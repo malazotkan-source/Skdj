@@ -17,10 +17,8 @@ jobs:
           export THEOS=~/.theos
           git clone --recursive https://github.com/theos/theos.git "$THEOS"
           mkdir -p "$THEOS/sdks"
-          curl -L https://github.com/theos/sdks/archive/master.zip -o sdks.zip
-          unzip -q sdks.zip -d "$THEOS/sdks"
-          mv "$THEOS/sdks/sdks-master"/* "$THEOS/sdks/"
-          rm -rf "$THEOS/sdks/sdks-master" sdks.zip
+          git clone --depth 1 https://github.com/theos/sdks.git "$THEOS/sdks/repo"
+          mv "$THEOS/sdks/repo"/*.sdk "$THEOS/sdks/" 2>/dev/null || true
 
       - name: Build Tweak
         run: |
