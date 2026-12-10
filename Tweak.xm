@@ -8,10 +8,39 @@
 
 #define Y7_RED [UIColor colorWithRed:0.86 green:0.09 blue:0.12 alpha:1.0]
 
+static UIWindow *Y7KeyWindow(void) {
+    UIWindow *win = nil;
+    if (@available(iOS 13.0, *)) {
+        for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
+            if (scene.activationState == UISceneActivationStateForegroundActive &&
+                [scene isKindOfClass:[UIWindowScene class]]) {
+                UIWindowScene *windowScene = (UIWindowScene *)scene;
+                for (UIWindow *w in windowScene.windows) {
+                    if (w.isKeyWindow) {
+                        win = w;
+                        break;
+                    }
+                }
+                if (!win && windowScene.windows.count > 0) {
+                    win = windowScene.windows.firstObject;
+                }
+                if (win) break;
+            }
+        }
+    }
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    if (!win) {
+        win = UIApplication.sharedApplication.keyWindow;
+    }
+#pragma clang diagnostic pop
+    return win;
+}
+
 #pragma mark - intro splash
 
 static void Y7ShowSplash(void) {
-    UIWindow *key = UIApplication.sharedApplication.keyWindow;
+    UIWindow *key = Y7KeyWindow();
     if (!key) return;
 
     UIView *s = [[UIView alloc] initWithFrame:key.bounds];
@@ -59,7 +88,7 @@ static void Y7ShowSplash(void) {
 #pragma mark - VIP badge overlay
 
 static void Y7ShowBadge(void) {
-    UIWindow *key = UIApplication.sharedApplication.keyWindow;
+    UIWindow *key = Y7KeyWindow();
     if (!key) return;
     static UILabel *badge = nil;
     if (badge) return;
