@@ -1,0 +1,9 @@
+Package: com.y7krd.eightball
+Name: Y7 KRD Menu
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Y7 KRD mod menu for 8 Ball Pool (menu, aim, skin, level, anti-ban)
+Maintainer: Y7 KRD
+Author: Y7 KRD
+Section: Tweaks
+Depends: mobilesubstrate
